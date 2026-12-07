@@ -36,6 +36,7 @@ public class ProposalService {
 	public List<ProposalDTO> findAll()
 	{
 		log.debug(">>> Entering findAll()");
+		log.info("findAll(): find query executing");
 		log.debug("<<< Exiting findAll()");
 		return dao.findAll().stream().map(proposal -> 
 			modelMapper.map(proposal, ProposalDTO.class)).collect(Collectors.toList());
@@ -60,6 +61,7 @@ public class ProposalService {
 	public List<ProposalDTO> findByJobId(String jobId)
 	{
 		log.debug(">>> Entering findByJobId(jobId={})", jobId);
+		log.info("findByJobId(jobId)={}: find query executing", jobId);
 		log.debug("<<< Exiting findByJobId(jobId={})", jobId);
 		return dao.findByJobId(jobId).stream().map(proposal -> 
 			modelMapper.map(proposal, ProposalDTO.class)).collect(Collectors.toList());
@@ -74,6 +76,7 @@ public class ProposalService {
 		log.debug("createProposal(proposalDTO={}): proposal → {}", proposalDTO, proposal);
 		long start = System.currentTimeMillis();
 		proposal.setUpdatedOn(proposal.getCreatedOn());
+		log.debug("createProposal(proposalDTO={}): proposal → {}", (proposalDTO == null ? "null" : "[proposalId=" + proposalDTO.getProposalId() + ", jobId=" + proposalDTO.getJobId() + ", coverLetter=" + proposalDTO.getCoverLetter() + ", bidPrice=" + proposalDTO.getBidPrice() + ", estimatedTime=" + proposalDTO.getEstimatedTime() + ", lat=" + proposalDTO.getLat() + ", lng=" + proposalDTO.getLng() + ", status=" + proposalDTO.getStatus() + "]"), (proposal == null ? "null" : "[proposalId=" + proposal.getProposalId() + ", jobId=" + proposal.getJobId() + ", coverLetter=" + proposal.getCoverLetter() + ", bidPrice=" + proposal.getBidPrice() + ", estimatedTime=" + proposal.getEstimatedTime() + ", status=" + proposal.getStatus() + "]"));
 		
 		Point point = new Point(proposalDTO.getLng(), proposalDTO.getLat());
 		log.debug("createProposal(proposalDTO={}): point → {}", proposalDTO, point);
@@ -108,6 +111,7 @@ public class ProposalService {
 		
 		Point point = new Point(proposalDTO.getLng(), proposalDTO.getLat());
 		proposal.setPoint(point);
+		log.debug("updateProposal(proposalDTO={}): proposal → {}", (proposalDTO == null ? "null" : "[proposalId=" + proposalDTO.getProposalId() + ", jobId=" + proposalDTO.getJobId() + ", coverLetter=" + proposalDTO.getCoverLetter() + ", bidPrice=" + proposalDTO.getBidPrice() + ", estimatedTime=" + proposalDTO.getEstimatedTime() + ", lat=" + proposalDTO.getLat() + ", lng=" + proposalDTO.getLng() + ", status=" + proposalDTO.getStatus() + "]"), (proposal == null ? "null" : "[proposalId=" + proposal.getProposalId() + ", jobId=" + proposal.getJobId() + ", coverLetter=" + proposal.getCoverLetter() + ", bidPrice=" + proposal.getBidPrice() + ", estimatedTime=" + proposal.getEstimatedTime() + ", status=" + proposal.getStatus() + "]"));
 		log.debug("updateProposal(proposalDTO={}): point → {}", proposalDTO, point);
 		
 		modelMapperService.getNonNullModelMapper().map(proposalDTO, proposal);
@@ -127,7 +131,9 @@ public class ProposalService {
 			return "selected=" + chosen;
 		} catch (Exception e) {
 			log.error("selectProposalAt(index={}): proposal index out of range while selecting shortlisted proposal - {}", index, e.getMessage(), e);
-			return "selectProposalAt failed: " + e.getMessage();
+			String result = "selectProposalAt failed: " + e.getMessage();
+			log.info("<<< Exiting selectProposalAt(index={}) -> {}", index, result);
+			return result;
 		}
 	}
 }

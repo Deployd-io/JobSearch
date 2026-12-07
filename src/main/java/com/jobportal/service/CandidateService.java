@@ -33,6 +33,7 @@ public class CandidateService {
 	public List<CandidateDTO> findAll()
 	{
 		log.debug(">>> Entering findAll()");
+		log.info("findAll(): find query executing");
 		log.debug("<<< Exiting findAll()");
 		return dao.findAll().stream().map(cndt -> 
 			modelMapper.map(cndt, CandidateDTO.class)).collect(Collectors.toList());
@@ -63,6 +64,7 @@ public class CandidateService {
 		log.debug("createCandidate(cndtDTO={}): cndt → {}", cndtDTO, cndt);
 		long start = System.currentTimeMillis();
 		cndt.setUpdatedOn(cndt.getCreatedOn());
+		log.debug("createCandidate(cndtDTO={}): cndt → {}", (cndtDTO == null ? "null" : "[candidateId=" + cndtDTO.getCandidateId() + ", name=" + cndtDTO.getName() + ", skills=" + cndtDTO.getSkills() + ", desiredJobType=" + cndtDTO.getDesiredJobType() + ", resume=" + cndtDTO.getResume() + ", coverLetter=" + cndtDTO.getCoverLetter() + ", linkedInProfile=" + cndtDTO.getLinkedInProfile() + ", personalIntro=" + cndtDTO.getPersonalIntro() + ", additionalInfo=" + cndtDTO.getAdditionalInfo() + ", lat=" + cndtDTO.getLat() + ", lng=" + cndtDTO.getLng() + "]"), (cndt == null ? "null" : "[candidateId=" + cndt.getCandidateId() + ", name=" + cndt.getName() + ", skills=" + cndt.getSkills() + ", desiredJobType=" + cndt.getDesiredJobType() + ", resume=" + cndt.getResume() + ", coverLetter=" + cndt.getCoverLetter() + ", linkedInProfile=" + cndt.getLinkedInProfile() + ", personalIntro=" + cndt.getPersonalIntro() + ", additionalInfo=" + cndt.getAdditionalInfo() + "]"));
 		
 		Point point = new Point(cndtDTO.getLng(), cndtDTO.getLat());
 		log.debug("createCandidate(cndtDTO={}): point → {}", cndtDTO, point);
@@ -95,6 +97,7 @@ public class CandidateService {
 		
 		Point point = new Point(cndtDTO.getLng(), cndtDTO.getLat());
 		cndt.setPoint(point);
+		log.debug("updateCandidate(cndtDTO={}): cndt → {}", (cndtDTO == null ? "null" : "[candidateId=" + cndtDTO.getCandidateId() + ", name=" + cndtDTO.getName() + ", skills=" + cndtDTO.getSkills() + ", desiredJobType=" + cndtDTO.getDesiredJobType() + ", resume=" + cndtDTO.getResume() + ", coverLetter=" + cndtDTO.getCoverLetter() + ", linkedInProfile=" + cndtDTO.getLinkedInProfile() + ", personalIntro=" + cndtDTO.getPersonalIntro() + ", additionalInfo=" + cndtDTO.getAdditionalInfo() + ", lat=" + cndtDTO.getLat() + ", lng=" + cndtDTO.getLng() + "]"), (cndt == null ? "null" : "[candidateId=" + cndt.getCandidateId() + ", name=" + cndt.getName() + ", skills=" + cndt.getSkills() + ", desiredJobType=" + cndt.getDesiredJobType() + ", resume=" + cndt.getResume() + ", coverLetter=" + cndt.getCoverLetter() + ", linkedInProfile=" + cndt.getLinkedInProfile() + ", personalIntro=" + cndt.getPersonalIntro() + ", additionalInfo=" + cndt.getAdditionalInfo() + "]"));
 		log.debug("updateCandidate(cndtDTO={}): point → {}", cndtDTO, point);
 		
 		modelMapperService.getNonNullModelMapper().map(cndtDTO, cndt);
@@ -114,7 +117,9 @@ public class CandidateService {
 			return "match=" + percentage + "%";
 		} catch (Exception e) {
 			log.error("scoreCandidateMatch(totalApplicants={}): arithmetic error computing candidate match percentage - {}", totalApplicants, e.getMessage(), e);
-			return "scoreCandidateMatch failed: " + e.getMessage();
+			String result = "scoreCandidateMatch failed: " + e.getMessage();
+			log.info("<<< Exiting scoreCandidateMatch(totalApplicants={}) -> {}", totalApplicants, result);
+			return result;
 		}
 	}
 
