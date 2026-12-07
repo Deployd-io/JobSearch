@@ -187,16 +187,22 @@ public class JobService {
 	// Number of jobs posted under one contact email, optionally only those with a proposal.
 	public long countJobsByContactEmail(String contactEmail, boolean withProposalsOnly)
 	{
+		log.info(">>> Entering countJobsByContactEmail(contactEmail=<redacted>,withProposalsOnly={})", withProposalsOnly);
 		if (contactEmail == null || contactEmail.isBlank()) {
 			return 0;
 		}
+		long start = System.currentTimeMillis();
 		List<Job> jobs = dao.findByContactEmail(contactEmail);
+		log.info("countJobsByContactEmail(contactEmail,withProposalsOnly)=<redacted>,{}: find query executed in {} ms", withProposalsOnly, (System.currentTimeMillis() - start));
+		log.debug("countJobsByContactEmail(contactEmail=<redacted>,withProposalsOnly={}): jobs → {}", withProposalsOnly, jobs);
 		long count = 0;
 		for (Job job : jobs) {
 			if (!withProposalsOnly || !proposalService.findByJobId(job.getJobId()).isEmpty()) {
 				count++;
 			}
 		}
+		log.debug("countJobsByContactEmail(contactEmail=<redacted>,withProposalsOnly={}): count → {}", withProposalsOnly, count);
+		log.info("<<< Exiting countJobsByContactEmail(contactEmail=<redacted>,withProposalsOnly={})", withProposalsOnly);
 		return count;
 	}
 }
