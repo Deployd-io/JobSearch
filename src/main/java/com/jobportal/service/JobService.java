@@ -38,6 +38,7 @@ public class JobService {
 	public List<JobDTO> findAll()
 	{
 		log.debug(">>> Entering findAll()");
+		log.info("findAll(): find query executing");
 		log.debug("<<< Exiting findAll()");
 		return dao.findAll().stream().map(job -> 
 			modelMapper.map(job, JobDTO.class)).collect(Collectors.toList());
@@ -89,6 +90,7 @@ public class JobService {
 		log.debug("createJob(jobDTO={}): job → {}", jobDTO, job);
 		long start = System.currentTimeMillis();
 		job.setUpdatedOn(job.getCreatedOn());
+		log.debug("createJob(jobDTO={}): job → {}", (jobDTO == null ? "null" : "[jobId=" + jobDTO.getJobId() + ", title=" + jobDTO.getTitle() + ", description=" + jobDTO.getDescription() + ", startDate=" + jobDTO.getStartDate() + ", companyName=" + jobDTO.getCompanyName() + ", additionalInfo=" + jobDTO.getAdditionalInfo() + ", categoryId=" + jobDTO.getCategoryId() + ", city=" + jobDTO.getCity() + ", state=" + jobDTO.getState() + ", country=" + jobDTO.getCountry() + ", lat=" + jobDTO.getLat() + ", lng=" + jobDTO.getLng() + ", skills=" + jobDTO.getSkills() + ", yearsOfExpNeeded=" + jobDTO.getYearsOfExpNeeded() + ", salaryType=" + jobDTO.getSalaryType() + ", salary=" + jobDTO.getSalary() + ", salaryCurrency=" + jobDTO.getSalaryCurrency() + "]"), (job == null ? "null" : "[jobId=" + job.getJobId() + ", title=" + job.getTitle() + ", description=" + job.getDescription() + ", startDate=" + job.getStartDate() + ", companyName=" + job.getCompanyName() + ", additionalInfo=" + job.getAdditionalInfo() + ", categoryId=" + job.getCategoryId() + ", city=" + job.getCity() + ", state=" + job.getState() + ", country=" + job.getCountry() + ", skills=" + job.getSkills() + ", yearsOfExpNeeded=" + job.getYearsOfExpNeeded() + ", salaryType=" + job.getSalaryType() + ", salary=" + job.getSalary() + ", salaryCurrency=" + job.getSalaryCurrency() + "]"));
 		
 		Point point = new Point(jobDTO.getLng(), jobDTO.getLat());
 		log.debug("createJob(jobDTO={}): point → {}", jobDTO, point);
@@ -123,6 +125,7 @@ public class JobService {
 		
 		Point point = new Point(jobDTO.getLng(), jobDTO.getLat());
 		job.setPoint(point);
+		log.debug("updateJob(jobDTO={}): job → {}", (jobDTO == null ? "null" : "[jobId=" + jobDTO.getJobId() + ", title=" + jobDTO.getTitle() + ", description=" + jobDTO.getDescription() + ", startDate=" + jobDTO.getStartDate() + ", companyName=" + jobDTO.getCompanyName() + ", additionalInfo=" + jobDTO.getAdditionalInfo() + ", categoryId=" + jobDTO.getCategoryId() + ", city=" + jobDTO.getCity() + ", state=" + jobDTO.getState() + ", country=" + jobDTO.getCountry() + ", lat=" + jobDTO.getLat() + ", lng=" + jobDTO.getLng() + ", skills=" + jobDTO.getSkills() + ", yearsOfExpNeeded=" + jobDTO.getYearsOfExpNeeded() + ", salaryType=" + jobDTO.getSalaryType() + ", salary=" + jobDTO.getSalary() + ", salaryCurrency=" + jobDTO.getSalaryCurrency() + "]"), (job == null ? "null" : "[jobId=" + job.getJobId() + ", title=" + job.getTitle() + ", description=" + job.getDescription() + ", startDate=" + job.getStartDate() + ", companyName=" + job.getCompanyName() + ", additionalInfo=" + job.getAdditionalInfo() + ", categoryId=" + job.getCategoryId() + ", city=" + job.getCity() + ", state=" + job.getState() + ", country=" + job.getCountry() + ", skills=" + job.getSkills() + ", yearsOfExpNeeded=" + job.getYearsOfExpNeeded() + ", salaryType=" + job.getSalaryType() + ", salary=" + job.getSalary() + ", salaryCurrency=" + job.getSalaryCurrency() + "]"));
 		log.debug("updateJob(jobDTO={}): point → {}", jobDTO, point);
 		
 		modelMapperService.getNonNullModelMapper().map(jobDTO, job);
@@ -166,7 +169,9 @@ public class JobService {
 			return "budget=" + budget;
 		} catch (Exception e) {
 			log.error("parseJobBudget(rawBudget={}): failed to parse job budget amount - {}", rawBudget, e.getMessage(), e);
-			return "parseJobBudget failed: " + e.getMessage();
+			String result = "parseJobBudget failed: " + e.getMessage();
+			log.info("<<< Exiting parseJobBudget(rawBudget={}) -> {}", rawBudget, result);
+			return result;
 		}
 	}
 }
