@@ -67,7 +67,10 @@ public class JobController {
 	public long countByContactEmail(@PathVariable( "contactEmail" ) String contactEmail,
 			@RequestParam(defaultValue = "false") boolean withProposalsOnly)
 	{
-		return jobService.countJobsByContactEmail(contactEmail, withProposalsOnly);
+		log.info(">>> Entering countByContactEmail(contactEmail=<redacted>,withProposalsOnly={})", withProposalsOnly);
+		long result = jobService.countJobsByContactEmail(contactEmail, withProposalsOnly);
+		log.info("<<< Exiting countByContactEmail(contactEmail=<redacted>,withProposalsOnly={})", withProposalsOnly);
+		return result;
 	}
 
 	@PostMapping
