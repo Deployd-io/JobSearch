@@ -49,6 +49,7 @@ public class EmployerService {
 	public List<EmployerDTO> findAll()
 	{
 		log.debug(">>> Entering findAll()");
+		log.info("findAll(): find query executing");
 		log.debug("<<< Exiting findAll()");
 		return dao.findAll().stream().map(cndt -> 
 			modelMapper.map(cndt, EmployerDTO.class)).collect(Collectors.toList());
@@ -90,6 +91,7 @@ public class EmployerService {
 		log.debug("createEmployer(empDTO={}): emp → {}", empDTO, emp);
 		long start = System.currentTimeMillis();
 		emp.setUpdatedOn(emp.getCreatedOn());
+		log.debug("createEmployer(empDTO={}): emp → {}", (empDTO == null ? "null" : "[employerId=" + empDTO.getEmployerId() + ", name=" + empDTO.getName() + ", companyName=" + empDTO.getCompanyName() + ", personalIntro=" + empDTO.getPersonalIntro() + ", additionalInfo=" + empDTO.getAdditionalInfo() + ", lat=" + empDTO.getLat() + ", lng=" + empDTO.getLng() + "]"), (emp == null ? "null" : "[employerId=" + emp.getEmployerId() + ", name=" + emp.getName() + ", companyName=" + emp.getCompanyName() + ", personalIntro=" + emp.getPersonalIntro() + ", additionalInfo=" + emp.getAdditionalInfo() + "]"));
 		
 		Point point = new Point(empDTO.getLng(), empDTO.getLat());
 		log.debug("createEmployer(empDTO={}): point → {}", empDTO, point);
@@ -121,6 +123,7 @@ public class EmployerService {
 			log.debug("updateEmployer(empDTO={}): emp → {}", empDTO, emp);
 			emp = optEmp.get();
 			emp.setUpdatedOn((new Date()).toString());
+			log.debug("updateEmployer(empDTO={}): emp → {}", (empDTO == null ? "null" : "[employerId=" + empDTO.getEmployerId() + ", name=" + empDTO.getName() + ", companyName=" + empDTO.getCompanyName() + ", personalIntro=" + empDTO.getPersonalIntro() + ", additionalInfo=" + empDTO.getAdditionalInfo() + ", lat=" + empDTO.getLat() + ", lng=" + empDTO.getLng() + "]"), (emp == null ? "null" : "[employerId=" + emp.getEmployerId() + ", name=" + emp.getName() + ", companyName=" + emp.getCompanyName() + ", personalIntro=" + emp.getPersonalIntro() + ", additionalInfo=" + emp.getAdditionalInfo() + "]"));
 		} catch (Exception e) {
 			e.printStackTrace();
 			log.error("Exception in updateEmployer(empDTO={}): {}", empDTO, e.getMessage(), e);
@@ -165,7 +168,9 @@ public class EmployerService {
 			return "topEmployer=" + top.getEmployerId();
 		} catch (Exception e) {
 			log.error("rankTopEmployer(): null employer encountered while ranking top employers - {}", e.getMessage(), e);
-			return "rankTopEmployer failed: " + e.getMessage();
+			String result = "rankTopEmployer failed: " + e.getMessage();
+			log.info("<<< Exiting rankTopEmployer() -> {}", result);
+			return result;
 		}
 	}
 
